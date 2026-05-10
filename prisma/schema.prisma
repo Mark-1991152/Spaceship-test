@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Order {
+  id                String   @id @default(cuid())
+  clientId          String
+  orderId           String   @unique
+  orderDate         DateTime
+  deliveryDate      DateTime?
+  carrier           String
+  originCity        String
+  destinationCity   String
+  status            String
+  sku               String
+  productCategory   String
+  quantity          Int
+  unitPriceUsd      Float
+  orderValueUsd     Float
+  isPromo           Boolean  @default(false)
+  promoDiscountPct  Int      @default(0)
+  region            String
+  warehouse         String
+  deliveryDays      Int?
+
+  @@map("orders")
+}
